@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="StudyMate MA - تطبيق بسيط لتنظيم الدراسة والواجبات للتلاميذ.">
+  <title>StudyMate MA | منظم الدراسة</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="StudyMate MA">📚 StudyMate <span>MA</span></a>
+    <div class="lang-switch" aria-label="Language">
+      <button class="active" id="arBtn">العربية</button>
+      <button id="frBtn">Français</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow" id="eyebrow">نظّم وقتك، وتقدّم بخطوات صغيرة</p>
+        <h1 id="heading">دراستك… بخطة أوضح ✨</h1>
+        <p class="sub" id="subtitle">مكان واحد لتسجيل واجباتك وتتبع ما أنجزته.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">✏️<span>📖</span></div>
+    </section>
+
+    <section class="stats" aria-label="ملخص المهام">
+      <article class="stat"><span id="totalLabel">كل المهام</span><strong id="totalCount">0</strong></article>
+      <article class="stat"><span id="doneLabel">المكتملة</span><strong id="doneCount">0</strong></article>
+      <article class="stat"><span id="leftLabel">المتبقية</span><strong id="leftCount">0</strong></article>
+    </section>
+
+    <section class="panel">
+      <h2 id="addHeading">أضف واجباً جديداً</h2>
+      <form id="taskForm">
+        <label for="taskTitle" id="taskLabel">عنوان الواجب</label>
+        <input id="taskTitle" maxlength="90" required placeholder="مثلاً: تمارين الرياضيات">
+        <div class="form-row">
+          <div>
+            <label for="subject" id="subjectLabel">المادة</label>
+            <select id="subject">
+              <option>الرياضيات</option><option>الفيزياء</option><option>علوم المهندس</option>
+              <option>الفرنسية</option><option>الإنجليزية</option><option>أخرى</option>
+            </select>
+          </div>
+          <div>
+            <label for="dueDate" id="dateLabel">آخر أجل</label>
+            <input type="date" id="dueDate">
+          </div>
+        </div>
+        <button class="primary" type="submit" id="addBtn">＋ إضافة الواجب</button>
+      </form>
+    </section>
+
+    <section class="tasks-section">
+      <div class="section-heading">
+        <h2 id="listHeading">قائمة الواجبات</h2>
+        <button class="text-button" id="clearDone">حذف المكتمل</button>
+      </div>
+      <div class="filters">
+        <button class="filter active" data-filter="all" id="allFilter">الكل</button>
+        <button class="filter" data-filter="active" id="activeFilter">المتبقية</button>
+        <button class="filter" data-filter="done" id="doneFilter">المكتملة</button>
+      </div>
+      <div id="taskList" class="task-list" aria-live="polite"></div>
+      <p id="emptyState" class="empty">لا توجد واجبات بعد. أضف أول واجب لك!</p>
+    </section>
+
+    <footer>
+      <p id="footerText">StudyMate MA — مشروع تعليمي مجاني ومفتوح المصدر.</p>
+      <small>يتم حفظ بياناتك محلياً في هذا المتصفح فقط.</small>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
